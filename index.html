@@ -4,23 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Farhan Rahman, account book</title>
-<meta name="claude:search" content="A personal resume website designed as a red cloth account book. Scrolling lifts the cover once, then six short pages slide over each other like sheets of paper: about, study and work, skills shown as tally marks, competitions, projects and contact. Photos drop onto the page, stamps land and a pen writes as each page opens.">
+<meta name="claude:search" content="A personal resume website designed as an account book. The cover has a large black and white portrait. Scrolling lifts the cover once, then six short pages slide over each other like sheets of paper: about, study and work, skills shown as tally marks, competitions, projects and contact. Photos drop onto the page, stamps land and a pen writes as each page opens.">
 <meta name="description" content="Farhan Rahman, Accounting major at East West University, Dhaka, and aspiring Chartered Accountant. A resume kept as a set of books.">
 <meta property="og:title" content="Farhan Rahman, account book">
 <meta property="og:description" content="Accounting major at East West University, Dhaka. A resume kept as a set of books.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://farhanrahman-me.github.io/">
-<meta property="og:image" content="https://farhanrahman-me.github.io/assets/img/share.jpg">
+<meta property="og:image" content="https://farhanrahman-me.github.io/assets/img/share.jpg?v=2">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#a5121c">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='8' y='4' width='48' height='56' rx='4' fill='%23a5121c'/%3E%3Cpath d='M14 13h8M28 13h8M42 13h8' stroke='%23fff9ec' stroke-width='4' stroke-linecap='round'/%3E%3Crect x='17' y='26' width='30' height='20' fill='%23fff9ec'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#e6e7e1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='8' y='4' width='48' height='56' rx='4' fill='%231d2b6b'/%3E%3Cpath d='M14 13h8M28 13h8M42 13h8' stroke='%23fff9ec' stroke-width='4' stroke-linecap='round'/%3E%3Crect x='17' y='26' width='30' height='20' fill='%23fff9ec'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Besley:wght@400..900&family=Kalam:wght@400;700&family=Libre+Franklin:wght@400..700&family=Tiro+Bangla&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Besley:wght@400..900&family=Kalam:wght@400;700&family=Libre+Franklin:wght@400..700&display=swap" rel="stylesheet">
 <style>
-/* Colours: red cloth, white thread, ledger paper, blue-black ink, red rule, violet stamp ink, marker yellow */
-:root{color-scheme:light;--cloth:#a5121c;--cloth2:#7f0a13;--thread:#fff9ec;--paper:#fcfdf9;--edge:#d5dacd;--rule:#b7cbe2;--red:#c9252f;--ink:#1c2a6b;--text:#20242c;--soft:#565d69;--stamp:#5a2d91;--mark:#ffe45c;
---display:Besley,"Rockwell","Georgia",serif;--body:"Libre Franklin",system-ui,"Segoe UI",sans-serif;--hand:Kalam,"Segoe Print","Bradley Hand",cursive;--bn:"Tiro Bangla","Noto Serif Bengali",serif;
+/* Colours: every page has its own cloth (see PAGE COLOURS), with white thread, ledger paper, violet stamp ink and marker yellow */
+:root{color-scheme:light;--cloth:#1d2b6b;--cloth2:#151f4f;--thread:#fff9ec;--paper:#fcfdf9;--edge:#d5dacd;--rule:#b7cbe2;--red:#c9252f;--ink:#1c2a6b;--text:#20242c;--soft:#565d69;--stamp:#5a2d91;--mark:#ffe45c;
+--display:Besley,"Rockwell","Georgia",serif;--body:"Libre Franklin",system-ui,"Segoe UI",sans-serif;--hand:Kalam,"Segoe Print","Bradley Hand",cursive;
 --weave:repeating-linear-gradient(0deg,rgba(255,255,255,.045) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(0,0,0,.09) 0 1px,transparent 1px 3px)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--weave),var(--cloth);color:var(--text);font:17px/1.6 var(--body);overflow-x:clip;-webkit-text-size-adjust:100%}
@@ -40,44 +40,49 @@ img,video{display:block;max-width:100%}
 
 <!-- ================= COVER ================= -->
 <style>
-.cover{position:relative;z-index:9;background:var(--weave),var(--cloth);color:var(--thread);min-height:100vh;min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;box-shadow:0 14px 40px rgba(40,0,4,.55);overflow:hidden}
-.binding{height:clamp(56px,10vh,88px);width:100%;background:rgba(60,0,6,.28);border-bottom:2px solid rgba(50,0,5,.45);display:block}
-.front{display:grid;--ph:clamp(116px,13vw,168px);grid-template-columns:minmax(0,1fr) clamp(300px,36vw,480px);gap:clamp(24px,5vw,80px);align-items:center;width:min(1240px,100% - 48px);margin:auto;padding:24px 0}
-.cover h1{font-weight:900;font-size:clamp(3.6rem,10.4vw,9rem);line-height:.92;letter-spacing:-.035em;text-shadow:0 1px 0 rgba(255,255,255,.35),0 3px 0 rgba(70,0,8,.55)}
-.cover .say{font-size:clamp(1.05rem,1.5vw,1.3rem);margin:26px 0 0;max-width:34ch;line-height:1.5}
-.label{background:var(--paper);color:var(--text);padding:14px;transform:rotate(1.6deg);box-shadow:0 2px 0 rgba(0,0,0,.25),0 14px 28px rgba(50,0,5,.4)}
-.label>div{border:2px solid var(--ink);outline:1px solid var(--ink);outline-offset:3px;margin:4px;padding:16px}
-.label .top{display:grid;grid-template-columns:minmax(0,1fr) var(--ph);gap:14px;align-items:end;margin-bottom:12px}
-.label .bn{font:400 clamp(2rem,3.4vw,2.9rem)/1.15 var(--bn);color:var(--red);margin:0}
-.label .en{font:600 1rem var(--display);margin:6px 0 0;color:var(--ink)}
-.staple{position:relative}
-.staple img{width:var(--ph);height:calc(var(--ph)*1.21);object-fit:cover;object-position:50% 12%;border:5px solid #fff;box-shadow:0 2px 7px rgba(0,0,0,.35)}
-.staple::before{content:"";position:absolute;z-index:1;left:calc(50% - 14px);top:-3px;width:28px;height:4px;border-radius:2px;background:linear-gradient(#f4f6f8,#8d949c);box-shadow:0 1px 1px rgba(0,0,0,.5)}
-.label dl{margin:0}
-.label dl div{display:grid;grid-template-columns:78px minmax(0,1fr);align-items:baseline;border-bottom:1px solid var(--rule);padding:5px 0 1px}
-.label dt{font-size:14px;color:var(--soft)}
-.label dd{margin:0;font:400 19px/1.35 var(--hand);color:var(--ink)}
-.latch{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;width:min(1240px,100% - 48px);margin:0 auto;padding:0 0 28px}
-.latch a{color:var(--thread);font-weight:500;padding:10px 0}
-.latch :focus-visible,.cover :focus-visible{outline-color:var(--thread)}
-.openbtn{border:0;background:var(--thread);color:var(--cloth2);font:700 1.05rem var(--display);padding:14px 26px;border-radius:3px;box-shadow:0 3px 0 rgba(60,0,6,.6)}
-.openbtn:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(60,0,6,.6)}
+/* a big black and white photo runs off the edge; the name changes colour where it crosses it */
+.cover{--x:4vw;--pic:44vw;--fs:min(11vw,21vh);--y:calc(64vh - 1.84*var(--fs));position:relative;z-index:9;min-height:100vh;min-height:100svh;background:#e6e7e1;color:#17181b;box-shadow:0 14px 40px rgba(18,20,29,.45);overflow:hidden}
+@supports(height:1svh){.cover{--fs:min(11vw,21svh);--y:calc(64svh - 1.84*var(--fs))}}
+.cover .strap{position:absolute;z-index:3;left:0;right:0;top:0;height:18px;background:repeating-linear-gradient(90deg,transparent 0 12px,var(--thread) 12px 36px,transparent 36px 48px) 0 7px/100% 4px no-repeat,#1d2b6b}
+.shot{position:absolute;left:var(--pic);right:0;top:0;bottom:0;overflow:hidden;background:#2a2b2e}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;animation:settle 1.6s cubic-bezier(.2,.7,.2,1) both}
+@keyframes settle{from{transform:scale(1.07)}to{transform:none}}
+.big{position:absolute;left:var(--x);top:var(--y);margin:0;font:900 var(--fs)/.92 var(--display);letter-spacing:-.04em;white-space:nowrap}
+.shot .big{left:calc(var(--x) - var(--pic));color:var(--thread)}
+.below{position:absolute;left:calc(var(--x) + 4px);top:calc(var(--y) + 1.84*var(--fs) + 16px);bottom:clamp(14px,4vh,34px);width:calc(var(--pic) - var(--x) - 28px);display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+.say{font-size:clamp(1rem,1.4vw,1.3rem);line-height:1.5;max-width:34ch;margin:0}
+.latch{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center}
+.latch a{color:inherit;font-weight:500;padding:10px 0}
+.openbtn{border:0;background:#1d2b6b;color:#fff;font:700 1.05rem var(--display);padding:14px 26px;border-radius:3px;box-shadow:0 3px 0 #10183f}
+.openbtn:active{transform:translateY(2px);box-shadow:0 1px 0 #10183f}
+@media(max-width:1100px){.latch{display:grid;grid-template-columns:repeat(3,auto);justify-content:start}.openbtn{grid-column:1/-1;justify-self:start}}
 @media(max-width:820px){
- .front{grid-template-columns:minmax(0,1fr);gap:20px;align-content:center;padding:16px 0}
- .cover h1{font-size:clamp(3.2rem,17.5vw,6.4rem)}
- .cover .say{margin-top:12px;font-size:1rem}
- .label{max-width:440px}.label>div{padding:11px 12px}
- .front{--ph:92px}.label .top{margin-bottom:6px}
- .label dd{font-size:17px}.latch{gap:4px 20px;padding-bottom:18px}
+ .cover{--x:20px;--fs:min(18.2vw,11.5vh);--ph:57vh;--y:calc(var(--ph) - .97*var(--fs))}
+ .shot{left:0;bottom:auto;height:var(--ph)}.shot .big{left:var(--x)}
+ .shot::after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(transparent,rgba(12,13,18,.55))}.shot .big{z-index:1}
+ .shot img{object-position:50% 12%}
+ .below{width:auto;right:20px;top:calc(var(--y) + 1.84*var(--fs) + 12px)}
+ .openbtn{padding:12px 20px}.latch{gap:0 20px}
 }
-@media(max-height:760px) and (max-width:820px){.cover .say{display:none}.label .en{display:none}}
-@media(max-height:760px) and (max-width:480px){.binding{height:44px}.front{gap:16px;padding:10px 0;--ph:80px}.cover h1{font-size:clamp(2.9rem,16vw,4rem)}.label{padding:8px}.label dl div{padding:3px 0 0}.latch{gap:0 18px;padding-bottom:10px}.openbtn{padding:11px 16px;font-size:1rem}.latch a{font-size:16px}}
+@supports(height:1svh){@media(max-width:820px){.cover{--fs:min(18.2vw,11.5svh);--ph:57svh}}}
+@media(max-width:820px) and (max-height:600px){.say{display:none}}
 </style>
 <!-- ================= PAGES: every page is a leaf that turns upwards ================= -->
 <style>
 :root{--foot:0px;--side:max(0px,(100vw - 1440px)/2);--l:calc(var(--side) + 64px);--r:calc(var(--side) + 158px)}
 .leaves{position:relative;margin:24px var(--r) 24px var(--l)}
 .gap,.rest,.sew{display:none}
+/* PAGE COLOURS: change a page's colour here and its tab, edges and headings follow */
+#index,[href="#index"]{--cloth:#1d2b6b}
+#about,[href="#about"]{--cloth:#17573f}
+#study,[href="#study"]{--cloth:#ad4e0a}
+#skills,[href="#skills"]{--cloth:#53308c}
+#competitions,[href="#competitions"]{--cloth:#a5121c}
+#projects,[href="#projects"]{--cloth:#0c5c6b}
+#contact,[href="#contact"]{--cloth:#7a2152}
+body,.leaf{--cloth2:color-mix(in srgb,var(--cloth) 78%,#000)}
+.leaf{--ink:var(--cloth);--red:var(--cloth);--rule:color-mix(in srgb,var(--cloth) 26%,#fff)}
+body,.bind,.bar,#barNext{transition:background-color .6s,color .6s}
 .leaf{position:relative;background:var(--paper);margin-bottom:24px;--m:148px;background-image:linear-gradient(var(--red),var(--red)),linear-gradient(var(--red),var(--red));background-size:1px 100%;background-position:calc(var(--m) - 5px) 0,var(--m) 0;background-repeat:no-repeat}
 .inner{position:relative;padding:clamp(34px,6.5vh,60px) clamp(28px,4vw,56px) clamp(24px,4vh,40px) calc(var(--m) + clamp(24px,3vw,40px))}
 .num{position:absolute;left:0;top:clamp(26px,5vh,48px);width:calc(var(--m) - 5px);text-align:center;font:400 clamp(54px,9vh,80px)/1 var(--hand);color:var(--ink)}
@@ -95,23 +100,23 @@ img,video{display:block;max-width:100%}
 .move .rest{display:block;height:60vh;height:60svh}.move .rest.short{height:35vh;height:35svh}
 /* a thread sews along the bottom of the page during the rest, so scrolling never feels stuck */
 .move .sew{display:block;position:absolute;z-index:1;left:0;right:0;bottom:7px;height:4px;background:repeating-linear-gradient(90deg,var(--red) 0 22px,transparent 22px 34px);clip-path:inset(0 100% 0 0);pointer-events:none}
-.move .leaf{position:sticky;top:min(0px,calc(100svh - var(--foot) - var(--h,0px)));min-height:calc(100vh - var(--foot));min-height:calc(100svh - var(--foot));margin:0;display:grid;overflow:clip;box-shadow:0 -10px 34px rgba(48,1,6,.3)}
+.move .leaf{position:sticky;top:min(0px,calc(100svh - var(--foot) - var(--h,0px)));min-height:calc(100vh - var(--foot));min-height:calc(100svh - var(--foot));margin:0;display:grid;overflow:clip;box-shadow:0 -10px 34px rgba(18,20,29,.3)}
 .move .leaf:last-child{min-height:calc(100lvh - var(--foot))}
 .move .inner{display:flex;flex-direction:column;justify-content:center}
 .move .num{top:calc(26px + 3vh)}
 .dim{display:none}
-.move .dim{display:block;position:absolute;inset:0;background:#300106;opacity:0;pointer-events:none;will-change:opacity}
-.cover::after{content:"";position:absolute;inset:0;background:#300106;opacity:var(--shade,0);pointer-events:none}
+.move .dim{display:block;position:absolute;inset:0;background:#12141d;opacity:0;pointer-events:none;will-change:opacity}
+.cover::after{content:"";position:absolute;inset:0;background:#12141d;opacity:var(--shade,0);pointer-events:none}
 .move .bind{display:block;position:fixed;z-index:4;left:var(--l);right:var(--r);top:0;height:18px;background:repeating-linear-gradient(90deg,transparent 0 12px,var(--thread) 12px 36px,transparent 36px 48px) 0 7px/100% 4px no-repeat,var(--cloth2)}
-.move .spine{display:block;position:fixed;top:0;bottom:0;left:calc(var(--side) + 30px);width:4px;background:repeating-linear-gradient(180deg,rgba(60,0,6,.55) 0 4px,transparent 4px 20px,rgba(60,0,6,.55) 20px 24px,transparent 24px 40px)}
+.move .spine{display:block;position:fixed;top:0;bottom:0;left:calc(var(--side) + 30px);width:4px;background:repeating-linear-gradient(180deg,rgba(0,0,0,.32) 0 4px,transparent 4px 20px,rgba(0,0,0,.32) 20px 24px,transparent 24px 40px)}
 .spine i{position:absolute;inset:0;background:repeating-linear-gradient(180deg,var(--thread) 0 24px,transparent 24px 40px);clip-path:inset(0 0 calc(100% - var(--sewn,0)*1%) 0)}
 .move .corner{display:block;position:absolute;z-index:2;right:0;bottom:0;width:66px;height:66px;border:0;padding:0;background:linear-gradient(135deg,var(--edge) 0 46%,#aab19f 50%,var(--cloth) 50.5%);transition:width .25s,height .25s;color:var(--soft)}
 .corner:hover{width:80px!important;height:80px!important}
 .corner span{position:absolute;right:calc(100% + 2px);bottom:12px;font:400 18px var(--hand);white-space:nowrap}
 .tabs{position:fixed;top:40px;right:calc(max(0px,(100vw - 1440px)/2) + 12px);width:146px;display:grid;gap:5px;z-index:1}
-.tabs a{display:block;background:#e3e8da;color:var(--text);text-decoration:none;font-weight:500;font-size:15px;line-height:1.25;padding:12px 10px 12px 14px;border-radius:0 7px 7px 0;box-shadow:0 2px 0 rgba(60,0,6,.4)}
-.tabs a:hover{background:#fff}
-.tabs a.on{background:var(--paper);color:var(--red);font-weight:700}
+.tabs a{display:block;background:var(--cloth);color:#fff;text-decoration:none;font-weight:600;font-size:15px;line-height:1.25;padding:12px 10px 12px 14px;border-radius:0 7px 7px 0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.28),0 2px 0 rgba(0,0,0,.28)}
+.tabs a:hover{filter:brightness(1.18)}
+.tabs a.on{background:var(--paper);color:var(--cloth);font-weight:700;filter:none}
 .bar{display:none}
 /* things that happen when a page opens */
 .move .drop{opacity:0;transform:translateY(-22px) rotate(calc(var(--t,0deg) + 3deg))}
@@ -160,30 +165,17 @@ img,video{display:block;max-width:100%}
 <div id="track">
 <div class="lid" id="lid">
     <div class="cover" id="cover">
-      <svg class="binding" aria-hidden="true"><defs><pattern id="st" width="54" height="88" patternUnits="userSpaceOnUse"><g fill="none" stroke="#4d030a" stroke-opacity=".5" stroke-width="4.5" stroke-linecap="round" transform="translate(1 2.5)"><path d="M8 13h32M12 28l30 30M42 28L12 58"/></g><g fill="none" stroke="#fff9ec" stroke-width="4" stroke-linecap="round"><path d="M8 13h32M12 28l30 30M42 28L12 58"/></g></pattern></defs><rect width="100%" height="100%" fill="url(#st)"/></svg>
-      <div class="front">
-        <div>
-          <h1>Farhan Rahman</h1>
-          <p class="say">Accounting major in Dhaka, on the way to becoming a Chartered Accountant. This is my resume, kept as a set of books.</p>
+      <h1 class="big">Farhan<br>Rahman</h1>
+      <div class="shot"><img src="assets/img/cover.jpg" alt="Farhan Rahman in a suit, leaning on a railing" width="988" height="1280"><div class="big" aria-hidden="true">Farhan<br>Rahman</div></div>
+      <div class="strap" aria-hidden="true"></div>
+      <div class="below">
+        <p class="say">Accounting major in Dhaka, on the way to becoming a Chartered Accountant. This is my resume, kept as a set of books.</p>
+        <div class="latch">
+          <button class="openbtn" id="openBook" type="button">Open the book</button>
+          <a href="#contact">Contact</a>
+          <a href="https://www.linkedin.com/in/fn-rahman" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://github.com/FarhanRahman-me" target="_blank" rel="noopener">GitHub</a>
         </div>
-        <div class="label"><div>
-          <div class="top">
-            <div><p class="bn" lang="bn">হিসাব খাতা</p><p class="en">Account book</p></div>
-            <div class="staple"><img src="assets/img/portrait.jpg" alt="Farhan Rahman in a dark suit" width="132" height="160"></div>
-          </div>
-          <dl>
-            <div><dt>Name</dt><dd>Farhan Rahman</dd></div>
-            <div><dt>Subject</dt><dd>Accounting</dd></div>
-            <div><dt>At</dt><dd>East West University</dd></div>
-            <div><dt>Period</dt><dd>2022 to now</dd></div>
-          </dl>
-        </div></div>
-      </div>
-      <div class="latch">
-        <button class="openbtn" id="openBook" type="button">Open the book</button>
-        <a href="#contact">Contact</a>
-        <a href="https://www.linkedin.com/in/fn-rahman" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="https://github.com/FarhanRahman-me" target="_blank" rel="noopener">GitHub</a>
       </div>
     </div>
 </div>
@@ -225,7 +217,7 @@ img,video{display:block;max-width:100%}
 .ticks{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
 .ticks li{display:grid;grid-template-columns:34px minmax(0,1fr);align-items:center;border-bottom:1px solid var(--rule);padding:clamp(6px,1.2vh,10px) 0;font-weight:500}
 .ticks svg{width:26px;height:24px;overflow:visible}
-.ticks path{fill:none;stroke:var(--red);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:44}
+.ticks path{fill:none;stroke:#c9252f;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:44}
 .move .ticks path{stroke-dashoffset:44}
 .move .on .ticks path{stroke-dashoffset:0;transition:stroke-dashoffset .35s ease-out;transition-delay:calc(.2s + var(--n)*.16s)}
 @media(max-width:820px){.about{display:block}.about .clip{float:right;margin:-58px 0 12px 16px;padding:6px}.clip img{height:clamp(150px,24vh,190px);max-width:none;width:auto;aspect-ratio:.78;object-position:50% 14%}.clip::before{left:20px;transform:scale(.8)}.lead{font-size:1.14rem;max-width:none;margin-bottom:12px}.ticks{clear:both}}
@@ -425,7 +417,7 @@ img,video{display:block;max-width:100%}
 <style>
 dialog{border:0;padding:0;background:none;max-width:none;max-height:none;width:100vw;height:100vh;height:100dvh;margin:0}
 dialog[open]{display:grid;grid-template-rows:minmax(0,1fr) auto;justify-items:center;align-items:center;padding:20px;gap:12px}
-dialog::backdrop{background:rgba(48,1,6,.93)}
+dialog::backdrop{background:rgba(18,20,29,.94)}
 dialog img{max-height:100%;max-width:100%;object-fit:contain;background:#fff;padding:8px}
 dialog div{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;color:var(--thread)}
 dialog p{margin:0;text-align:center;flex-basis:100%;max-width:none}
@@ -474,7 +466,7 @@ const tick=()=>{if(calm)return;const y=scrollY,p=clamp(y/(lift*.96),0,1);
       const w=clamp((y-(P[k+1]-room-R[k]))/R[k],0,1);sews[k].style.clipPath=`inset(0 ${(100-w*100).toFixed(1)}% 0 0)`;if(k===now)held=w}}
   if(y<lift*.5)now=0;
   const sewn=clamp(y/(P[last]||1),0,1)*100;if(spine)spine.style.clipPath=`inset(0 0 ${(100-sewn).toFixed(1)}% 0)`;bar.style.setProperty('--sewn',(now===last?100:held*100).toFixed(1));
-  if(now!==cur){cur=now;
+  if(now!==cur){cur=now;document.body.style.setProperty('--cloth',getComputedStyle(leaves[Math.max(1,now)]).getPropertyValue('--cloth'));$('meta[name=theme-color]').content=now?getComputedStyle(document.body).getPropertyValue('--cloth').trim():'#e6e7e1';
     tabs.forEach((a,k)=>{const on=k+1===now;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
     bar.classList.toggle('show',now>0);$('#barName').textContent=now?leaves[now].dataset.tab:'';$('#barNext').textContent=now===last?'To the cover':'Next page';
     now===leaves.indexOf($('#competitions'))?clip.play().catch(()=>{}):clip.pause()}};
