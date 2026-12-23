@@ -2,20 +2,19 @@
 
 My resume website: https://farhanrahman-me.github.io
 
-It is built like an account book. Scrolling follows the steps of the accounting cycle: transactions, journal, ledger, trial balance, adjusting entries, income statement, balance sheet, closing entries.
+It works like an account book. Each scroll turns one page, in the order an accountant works: transactions, journal, ledger, income statement, balance sheet, closing.
 
 ## Files
-- `entries.js`: my study, work, competitions and projects. **This is the file to edit.**
-- `index.html`: the design and the longer write-ups on the Extracurriculars page
+- `entries.js`: my study and work, skills and small projects. **This is the file to edit most of the time.**
+- `index.html`: the design, plus the About, Competitions, research paper and Contact text
 - `assets/`: photos, certificates and the video
 - `amar-hisab/`: privacy policy and terms for my app. Keep this folder.
 
 ## Adding something new
 1. Open `entries.js` on GitHub and click the pencil.
-2. Copy one block in the JOURNAL, paste it at the bottom, and change the words.
-3. Save. The ledger, trial balance, income statement and balance sheet update by themselves.
+2. Copy a line, paste it below, and change the words between the quote marks.
+3. Save. The site updates in about a minute.
 
-When unfinished work is done, move it from ADJUSTMENTS to JOURNAL and change each 0.5 to 1.
+In the skills list, a name under `done` draws an ink mark and a name under `doing` draws a pencil mark. Every name used there must also be in the `proof` list.
 
-For a longer write-up with photos, copy a `<li>` or `<article>` in the Extracurriculars part of `index.html`.
-Photo file names must not have spaces.
+Keep lines short so each page still fits on one screen. Photo file names must not have spaces.
