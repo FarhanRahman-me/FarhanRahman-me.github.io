@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Farhan Rahman, account book</title>
-<meta name="claude:search" content="A personal resume website designed as a red cloth account book. Scrolling lifts the cover and then turns six short pages one by one: about, study and work, skills shown as tally marks, competitions, projects and contact. Photos drop onto the page, stamps land and a pen writes as each page opens.">
+<meta name="claude:search" content="A personal resume website designed as a red cloth account book. Scrolling lifts the cover once, then six short pages slide over each other like sheets of paper: about, study and work, skills shown as tally marks, competitions, projects and contact. Photos drop onto the page, stamps land and a pen writes as each page opens.">
 <meta name="description" content="Farhan Rahman, Accounting major at East West University, Dhaka, and aspiring Chartered Accountant. A resume kept as a set of books.">
 <meta property="og:title" content="Farhan Rahman, account book">
 <meta property="og:description" content="Accounting major at East West University, Dhaka. A resume kept as a set of books.">
@@ -75,8 +75,9 @@ img,video{display:block;max-width:100%}
 </style>
 <!-- ================= PAGES: every page is a leaf that turns upwards ================= -->
 <style>
-.stage{position:relative;--side:max(0px,(100vw - 1440px)/2);--l:calc(var(--side) + 64px);--r:calc(var(--side) + 158px)}
+:root{--foot:0px;--side:max(0px,(100vw - 1440px)/2);--l:calc(var(--side) + 64px);--r:calc(var(--side) + 158px)}
 .leaves{position:relative;margin:24px var(--r) 24px var(--l)}
+.gap{display:none}
 .leaf{position:relative;background:var(--paper);margin-bottom:24px;--m:148px;background-image:linear-gradient(var(--red),var(--red)),linear-gradient(var(--red),var(--red));background-size:1px 100%;background-position:calc(var(--m) - 5px) 0,var(--m) 0;background-repeat:no-repeat}
 .inner{position:relative;padding:clamp(34px,6.5vh,60px) clamp(28px,4vw,56px) clamp(24px,4vh,40px) calc(var(--m) + clamp(24px,3vw,40px))}
 .num{position:absolute;left:0;top:clamp(26px,5vh,48px);width:calc(var(--m) - 5px);text-align:center;font:400 clamp(54px,9vh,80px)/1 var(--hand);color:var(--ink)}
@@ -85,36 +86,39 @@ img,video{display:block;max-width:100%}
 .leaf h3{font-size:clamp(1.2rem,min(2.1vw,3.4vh),1.65rem);font-weight:700}
 .place{color:var(--ink);font-weight:600;margin:4px 0 8px}
 .spine,.bind,.corner{display:none}
-/* page turning, switched on by the script unless the visitor asked for less motion */
-.turn .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:clip;perspective:1500px}
-.turn .cover{position:absolute;inset:0;transform-origin:50% 0;backface-visibility:hidden}
-.turn .leaves{position:absolute;z-index:3;inset:0 var(--r) 18px var(--l);margin:0;perspective:1500px;background:var(--paper);box-shadow:0 2px 0 var(--edge),0 4px 0 var(--paper),0 6px 0 var(--edge),0 8px 0 var(--paper),0 10px 0 var(--edge)}
-.turn .leaf{position:absolute;inset:0;margin:0;overflow:hidden;transform-origin:50% 0;backface-visibility:hidden;visibility:hidden}
-.turn .inner{min-height:100%;display:flex;flex-direction:column;justify-content:center}
-.turn .num{top:calc(26px + 3vh)}
-.leaf::after,.cover::after{content:"";position:absolute;inset:0;background:#300106;opacity:var(--shade,0);pointer-events:none}
-.turn .bind{display:block;position:absolute;z-index:4;left:var(--l);right:var(--r);top:0;height:22px;background:repeating-linear-gradient(90deg,transparent 0 12px,var(--thread) 12px 36px,transparent 36px 48px) 0 9px/100% 4px no-repeat,var(--cloth2)}
-.turn .spine{display:block;position:absolute;top:0;bottom:0;left:calc(var(--side) + 30px);width:4px;background:repeating-linear-gradient(180deg,rgba(60,0,6,.55) 0 4px,transparent 4px 20px,rgba(60,0,6,.55) 20px 24px,transparent 24px 40px)}
+/* The visitor's own scrolling moves everything. The cover lifts once, then each sheet slides over the one before it. */
+.move .lid{position:sticky;top:0;z-index:9;height:100vh;height:100svh;margin-bottom:-100vh;margin-bottom:-100svh;perspective:1500px;overflow:clip;pointer-events:none}
+.move .cover{position:absolute;inset:0;transform-origin:50% 0;backface-visibility:hidden;will-change:transform;pointer-events:auto}
+.move .leaves{margin-block:0;padding-bottom:var(--foot)}
+.move .gap{display:block;height:80vh;height:80svh}
+.move .leaf{position:sticky;top:min(0px,calc(100svh - var(--foot) - var(--h,0px)));min-height:calc(100vh - var(--foot));min-height:calc(100svh - var(--foot));margin:0;display:grid;overflow:clip;box-shadow:0 -10px 34px rgba(48,1,6,.3)}
+.move .leaf:last-child{min-height:calc(100lvh - var(--foot))}
+.move .inner{display:flex;flex-direction:column;justify-content:center}
+.move .num{top:calc(26px + 3vh)}
+.dim{display:none}
+.move .dim{display:block;position:absolute;inset:0;background:#300106;opacity:0;pointer-events:none;will-change:opacity}
+.cover::after{content:"";position:absolute;inset:0;background:#300106;opacity:var(--shade,0);pointer-events:none}
+.move .bind{display:block;position:fixed;z-index:4;left:var(--l);right:var(--r);top:0;height:18px;background:repeating-linear-gradient(90deg,transparent 0 12px,var(--thread) 12px 36px,transparent 36px 48px) 0 7px/100% 4px no-repeat,var(--cloth2)}
+.move .spine{display:block;position:fixed;top:0;bottom:0;left:calc(var(--side) + 30px);width:4px;background:repeating-linear-gradient(180deg,rgba(60,0,6,.55) 0 4px,transparent 4px 20px,rgba(60,0,6,.55) 20px 24px,transparent 24px 40px)}
 .spine i{position:absolute;inset:0;background:repeating-linear-gradient(180deg,var(--thread) 0 24px,transparent 24px 40px);clip-path:inset(0 0 calc(100% - var(--sewn,0)*1%) 0)}
-.turn .corner{display:block;position:absolute;z-index:2;right:0;bottom:0;width:74px;height:74px;border:0;padding:0;background:linear-gradient(135deg,var(--edge) 0 46%,#aab19f 50%,var(--cloth) 50.5%);transition:width .2s,height .2s;color:var(--soft)}
-.corner:hover{width:92px!important;height:92px!important}
+.move .corner{display:block;position:absolute;z-index:2;right:0;bottom:0;width:66px;height:66px;border:0;padding:0;background:linear-gradient(135deg,var(--edge) 0 46%,#aab19f 50%,var(--cloth) 50.5%);transition:width .25s,height .25s;color:var(--soft)}
+.corner:hover{width:80px!important;height:80px!important}
 .corner span{position:absolute;right:calc(100% + 2px);bottom:12px;font:400 18px var(--hand);white-space:nowrap}
 .tabs{position:fixed;top:40px;right:calc(max(0px,(100vw - 1440px)/2) + 12px);width:146px;display:grid;gap:5px;z-index:1}
-.turn .tabs{position:absolute}
 .tabs a{display:block;background:#e3e8da;color:var(--text);text-decoration:none;font-weight:500;font-size:15px;line-height:1.25;padding:12px 10px 12px 14px;border-radius:0 7px 7px 0;box-shadow:0 2px 0 rgba(60,0,6,.4)}
 .tabs a:hover{background:#fff}
 .tabs a.on{background:var(--paper);color:var(--red);font-weight:700}
 .bar{display:none}
 /* things that happen when a page opens */
-.turn .drop{opacity:0;transform:translateY(-46px) rotate(calc(var(--t,0deg) + 9deg)) scale(1.18)}
-.turn .on .drop,.drop{opacity:1;transform:rotate(var(--t,0deg));transition:transform .42s cubic-bezier(.3,.9,.4,1.1),opacity .16s;transition-delay:calc(var(--n,0)*.13s)}
+.move .drop{opacity:0;transform:translateY(-22px) rotate(calc(var(--t,0deg) + 3deg))}
+.move .on .drop,.drop{opacity:1;transform:rotate(var(--t,0deg));transition:transform .6s cubic-bezier(.2,.7,.2,1),opacity .35s;transition-delay:calc(var(--n,0)*.08s)}
 .stamp{display:inline-block;border:4px solid var(--stamp);outline:2px solid var(--stamp);outline-offset:3px;color:var(--stamp);font:800 1.45rem/1.1 var(--display);padding:8px 15px 7px;margin:10px 8px;transform:rotate(-6deg);border-radius:4px;opacity:.86;mix-blend-mode:multiply}
 .stamp small{display:block;font:600 14px var(--body)}
-.turn .stamp:not(.hit){opacity:0;transform:rotate(-14deg) scale(1.9)}
-.turn .on .stamp.hits{opacity:.86;transform:rotate(-6deg);transition:transform .22s cubic-bezier(.5,0,.9,.4),opacity .12s;transition-delay:var(--d,.7s)}
+.move .stamp:not(.hit){opacity:0;transform:rotate(-11deg) scale(1.6)}
+.move .on .stamp.hits{opacity:.86;transform:rotate(-6deg);transition:transform .26s cubic-bezier(.5,0,.8,.5),opacity .16s;transition-delay:var(--d,.7s)}
 .stamp.hit{transition:transform .22s cubic-bezier(.5,0,.9,.4),opacity .12s}
-.turn [data-pen]{clip-path:inset(-8px 100% -8px 0)}
-.turn .later{opacity:0;transition:opacity .35s}.turn .later.go{opacity:1}
+.move [data-pen]{clip-path:inset(-8px 100% -8px 0)}
+.move .ink{clip-path:inset(-8px 100% -8px 0)}.move .on .ink{clip-path:inset(-8px -8px -8px 0);transition:clip-path .55s cubic-bezier(.35,.1,.3,1);transition-delay:calc(var(--n,0)*.14s)}
 .pen{position:absolute;z-index:3;left:0;top:0;width:96px;height:96px;pointer-events:none;opacity:0;transition:opacity .2s}
 .photo{background:#fff;border:0;padding:7px;display:block;box-shadow:0 1px 3px rgba(0,0,0,.3),0 6px 14px rgba(30,40,60,.16)}
 .photo:hover{box-shadow:0 1px 3px rgba(0,0,0,.3),0 12px 22px rgba(30,40,60,.3)}
@@ -125,16 +129,15 @@ img,video{display:block;max-width:100%}
 .back.show{transform:translate(-50%,0);visibility:visible}
 @media(max-width:1150px){
  .leaf{--m:118px}.num small{font-size:16px;padding:0 8px}
- .stage{--l:8px;--r:8px}
- .turn .leaves{bottom:calc(66px + env(safe-area-inset-bottom))}
- .turn .spine,.turn .corner{display:none}
+ :root{--l:8px;--r:8px;--foot:calc(56px + env(safe-area-inset-bottom))}
+ .move .spine,.move .corner{display:none}
  .bar{position:fixed;z-index:20;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--weave),var(--cloth2);color:var(--thread);padding:6px 14px calc(6px + env(safe-area-inset-bottom));transform:translateY(110%);transition:transform .25s}
  .bar.show{transform:none}
  .bar::before{content:"";position:absolute;left:0;top:-2px;height:4px;width:100%;background:repeating-linear-gradient(90deg,var(--thread) 0 16px,transparent 16px 26px);clip-path:inset(0 calc(100% - var(--sewn,0)*1%) 0 0)}
  .bar button{background:none;border:0;min-height:44px;text-align:left;font-weight:600;padding:0 4px;color:var(--thread)}
  .bar button span{border-bottom:2px solid currentColor}
  #barNext{background:var(--thread);color:var(--cloth2);border-radius:3px;padding:0 18px;font-family:var(--display)}
- .tabs,.turn .tabs{position:fixed;z-index:19;left:0;right:0;width:auto;top:auto;bottom:56px;background:var(--cloth2);padding:14px 14px 20px;gap:4px;visibility:hidden;transform:translateY(105%);transition:transform .25s,visibility .25s}
+ .tabs{position:fixed;z-index:19;left:0;right:0;width:auto;top:auto;bottom:56px;background:var(--cloth2);padding:14px 14px 20px;gap:4px;visibility:hidden;transform:translateY(105%);transition:transform .25s,visibility .25s}
  .tabs.open{visibility:visible!important;transform:none!important}
  .tabs a{border-radius:4px;padding:12px 14px;font-size:16px}
  .back{bottom:76px}
@@ -142,7 +145,7 @@ img,video{display:block;max-width:100%}
 @media(max-width:820px){
  .leaf{--m:14px;background-position:7px 0,11px 0}
  .inner{padding:34px 16px 18px 26px}
- .num,.turn .num{position:static;width:auto;text-align:left;font-size:34px;display:flex;align-items:baseline;gap:10px}
+ .num,.move .num{position:static;width:auto;text-align:left;font-size:34px;display:flex;align-items:baseline;gap:10px}
  .num small{margin:0}
  .leaf h2{margin-bottom:12px}
  body{font-size:16px;line-height:1.5}
@@ -150,7 +153,8 @@ img,video{display:block;max-width:100%}
 @media(min-width:1500px) and (min-height:850px){html{font-size:19px}body{font-size:20px}.slips p,.tally p{font-size:18px!important}.num small{font-size:20px}}
 @media print{.leaf{break-inside:avoid}}
 </style>
-<div id="track"><div class="stage" id="stage">
+<div id="track">
+<div class="lid" id="lid">
     <div class="cover" id="cover">
       <svg class="binding" aria-hidden="true"><defs><pattern id="st" width="54" height="88" patternUnits="userSpaceOnUse"><g fill="none" stroke="#4d030a" stroke-opacity=".5" stroke-width="4.5" stroke-linecap="round" transform="translate(1 2.5)"><path d="M8 13h32M12 28l30 30M42 28L12 58"/></g><g fill="none" stroke="#fff9ec" stroke-width="4" stroke-linecap="round"><path d="M8 13h32M12 28l30 30M42 28L12 58"/></g></pattern></defs><rect width="100%" height="100%" fill="url(#st)"/></svg>
       <div class="front">
@@ -178,6 +182,7 @@ img,video{display:block;max-width:100%}
         <a href="https://github.com/FarhanRahman-me" target="_blank" rel="noopener">GitHub</a>
       </div>
     </div>
+</div>
 <div class="spine" aria-hidden="true"><i></i></div>
 <div class="bind" aria-hidden="true"></div>
 <main class="leaves">
@@ -194,7 +199,7 @@ img,video{display:block;max-width:100%}
 </style>
 <section class="leaf" id="index" data-tab="Index"><div class="inner">
   <h2>Index</h2>
-  <p>Six short pages, in the order an accountant works. Scroll to turn them.</p>
+  <p>Six short pages, in the order an accountant works.</p>
   <ol class="index">
     <li><a href="#about"><i>1</i><b>Transactions</b><b>About me</b></a></li>
     <li><a href="#study"><i>2</i><b>Journal</b><b>Study and work</b></a></li>
@@ -205,6 +210,7 @@ img,video{display:block;max-width:100%}
   </ol>
 </div></section>
 
+<div class="gap" aria-hidden="true"></div>
 <!-- 1 ABOUT -->
 <style>
 .about{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(24px,4vw,60px);align-items:center}.about .clip{order:2}
@@ -216,8 +222,8 @@ img,video{display:block;max-width:100%}
 .ticks li{display:grid;grid-template-columns:34px minmax(0,1fr);align-items:center;border-bottom:1px solid var(--rule);padding:clamp(6px,1.2vh,10px) 0;font-weight:500}
 .ticks svg{width:26px;height:24px;overflow:visible}
 .ticks path{fill:none;stroke:var(--red);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:44}
-.turn .ticks path{stroke-dashoffset:44}
-.turn .on .ticks path{stroke-dashoffset:0;transition:stroke-dashoffset .3s;transition-delay:calc(.45s + var(--n)*.28s)}
+.move .ticks path{stroke-dashoffset:44}
+.move .on .ticks path{stroke-dashoffset:0;transition:stroke-dashoffset .35s ease-out;transition-delay:calc(.2s + var(--n)*.16s)}
 @media(max-width:820px){.about{display:block}.about .clip{float:right;margin:-58px 0 12px 16px;padding:6px}.clip img{height:clamp(150px,24vh,190px);max-width:none;width:auto;aspect-ratio:.78;object-position:50% 14%}.clip::before{left:20px;transform:scale(.8)}.lead{font-size:1.14rem;max-width:none;margin-bottom:12px}.ticks{clear:both}}
 </style>
 <section class="leaf" id="about" data-tab="About me"><div class="inner">
@@ -262,8 +268,8 @@ img,video{display:block;max-width:100%}
 .tally svg{height:clamp(30px,5vh,40px);width:128px;overflow:visible}
 .tally path{fill:none;stroke:var(--ink);stroke-width:3.4;stroke-linecap:round;stroke-dasharray:60}
 .tally path.p{stroke:#8b919c;stroke-width:2.6}
-.turn .tally path{stroke-dashoffset:60}
-.turn .on .tally path{stroke-dashoffset:0;transition:stroke-dashoffset .2s;transition-delay:calc(.15s + var(--n)*.075s)}
+.move .tally path{stroke-dashoffset:60}
+.move .on .tally path{stroke-dashoffset:0;transition:stroke-dashoffset .25s ease-out;transition-delay:calc(.1s + var(--n)*.05s)}
 .tally p{margin:0;font-size:16px;max-width:none}
 .tally a{white-space:nowrap}
 .tally a.p{color:var(--soft)}
@@ -289,7 +295,7 @@ img,video{display:block;max-width:100%}
 .comp p{margin-bottom:6px}
 @media(max-width:820px){.comp{grid-template:"v" "m" "s" "e"/minmax(0,1fr);gap:8px}.screen video{max-height:23vh}.strip{padding:10px 6px}.strip .photo{--h:clamp(74px,12vh,100px);padding:5px}.comp [data-key=econ]{padding-top:8px}
  .comp .stamp.hits{letter-spacing:-.01em}.comp [data-key],.proj>div:first-child{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;align-items:start}
- .comp h3,.comp p:not(.place),.proj>div:first-child p:not(.place){grid-column:1/-1}.proj h3,.comp [data-key=econ] h3{grid-column:1}.leaf .stamp.hits{grid-column:2;grid-row:2;font-size:1rem!important;margin:-6px 6px 6px;padding:6px 10px 5px;border-width:3px}.leaf .proj .stamp.hits,.comp [data-key=econ] .stamp.hits{grid-row:1/span 2;margin-top:4px}.comp [data-key=econ] .stamp.hits{grid-row:1}.leaf .stamp.hits small{font-size:13px}.comp p{margin-bottom:0}}
+ .comp h3,.comp p:not(.place),.proj>div:first-child p:not(.place){grid-column:1/-1}.proj h3,.comp [data-key=econ] h3{grid-column:1}.leaf .stamp.hits{grid-column:2;grid-row:2;font-size:1rem!important;margin:4px 6px 6px;padding:6px 10px 5px;border-width:3px}.leaf .proj .stamp.hits,.comp [data-key=econ] .stamp.hits{grid-row:1/span 2;margin-top:4px}.comp [data-key=econ] .stamp.hits{grid-row:1}.leaf .stamp.hits small{font-size:13px}.comp p{margin-bottom:0}}
 </style>
 <section class="leaf" id="competitions" data-tab="Competitions"><div class="inner">
   <div class="num">4<small>Income statement</small></div>
@@ -300,7 +306,7 @@ img,video{display:block;max-width:100%}
       <h3><span class="key">Mastercard Young Innovators Challenge</span></h3>
       <p class="place">November 2026</p>
       <p>Our team of five won with a plan to move students from cash to their first payment card.</p>
-      <div class="stamp hits" style="--d:.55s">Winner<small>East West University</small></div>
+      <div class="stamp hits" style="--d:.4s">Winner<small>East West University</small></div>
     </div>
     <div class="strip" data-set="mc" tabindex="0" role="group" aria-label="Photos from the Mastercard win">
       <button type="button" class="photo drop" style="--a:1.78;--n:4;--t:-1.4deg"><img src="assets/img/mc-trophy.jpg" alt="The team lifting the trophy on stage" width="1600" height="897"></button>
@@ -313,7 +319,7 @@ img,video{display:block;max-width:100%}
       <h3><span class="key">EconProdigy&nbsp;8.0</span></h3>
       <p class="place">December 2026</p>
       <p>Led a team of five to the semi-finals.</p>
-      <div class="stamp hits" style="--d:1.5s;font-size:1.15rem">Semi-finalist</div>
+      <div class="stamp hits" style="--d:.75s;font-size:1.15rem">Semi-finalist</div>
     </div>
   </div>
 </div></section>
@@ -341,7 +347,7 @@ img,video{display:block;max-width:100%}
       <h3><span class="key">From China to Dhaka</span></h3>
       <p class="place">Research paper with Mohtasin Fuad Jion</p>
       <p>How logistics companies help small businesses import from China. Presented at an international conference at East West University.</p>
-      <div class="stamp hits" style="--d:.9s">Presented<small>18&ndash;19 Dec 2026</small></div>
+      <div class="stamp hits" style="--d:.5s">Presented<small>18&ndash;19 Dec 2026</small></div>
     </div>
     <div class="strip" data-set="paper" tabindex="0" role="group" aria-label="Photos from the conference">
       <button type="button" class="photo drop" style="--a:1.42;--n:1;--t:-1.2deg"><img src="assets/img/paper-certificate.jpg" alt="Conference certificate: Farhan Rahman presented a paper" width="1400" height="984"></button>
@@ -408,7 +414,7 @@ img,video{display:block;max-width:100%}
 </div></section>
 </main>
 <nav class="tabs" id="tabs" aria-label="Pages of the book"></nav>
-</div></div>
+</div>
 
 <div class="bar" id="bar"><button type="button" id="barBtn" aria-expanded="false" aria-controls="tabs"><span id="barName">Pages</span></button><button type="button" id="barNext">Next page</button></div>
 <button class="back" id="back" type="button">Back to skills</button>
@@ -433,7 +439,7 @@ const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),root=document.documentElement;
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 /* ---- fill the pages from entries.js ---- */
-$('#rows').innerHTML=BOOK.timeline.map(e=>`<li data-key="${esc(e.key)}"><time data-pen>${esc(e.date)}</time><div><h3 data-pen><span class="key">${esc(e.title)}</span></h3><p class="place later">${esc(e.place)}</p></div><p class="later">${esc(e.text)}</p></li>`).join('');
+$('#rows').innerHTML=BOOK.timeline.map((e,n)=>`<li data-key="${esc(e.key)}" style="--n:${n}"><time class="ink">${esc(e.date)}</time><div><h3 class="ink"><span class="key">${esc(e.title)}</span></h3><p class="place">${esc(e.place)}</p></div><p>${esc(e.text)}</p></li>`).join('');
 $('#slips').innerHTML=BOOK.projects.map(p=>`<li data-key="${esc(p.key)}"><h3><span class="key">${esc(p.name)}</span></h3><i>${esc(p.status)}</i><p>${esc(p.text)}</p></li>`).join('');
 $('#ticks').querySelectorAll('li').forEach((li,n)=>li.innerHTML=`<svg viewBox="0 0 26 24" aria-hidden="true" style="--n:${n}"><path d="M3 13l7 8L23 3"/></svg><span>${li.innerHTML}</span>`);
 let mark=0;
@@ -441,62 +447,44 @@ $('#tally').innerHTML=BOOK.skills.map(s=>{const all=[...s.done.map(d=>[d,'']),..
   const marks=all.map(([,c],i)=>{const g=Math.floor(i/5),k=i%5,x=6+g*78+k*13,j=(i*7+s.name.length)%5-2;return `<path class="${c}" style="--n:${mark++}" d="${k===4?`M${x-58} 30L${x+2} 8`:`M${x+j*.5} 4L${x-j*.4} 36`}"/>`}).join('');
   return `<li><h3>${esc(s.name)}</h3><svg viewBox="0 0 128 40" preserveAspectRatio="xMinYMid meet" role="img" aria-label="${s.done.length} done${s.doing?`, ${s.doing.length} in progress`:''}">${marks}</svg><p>${all.map(([d,c])=>`<a class="${c}" href="#${esc(BOOK.proof[d])}" data-trace="${esc(BOOK.proof[d])}">${esc(d)}</a>`).join(', ')}</p></li>`}).join('');
 
-/* ---- the page turner ---- */
-const track=$('#track'),stage=$('#stage'),cover=$('#cover'),leaves=[cover,...$$('.leaf')],last=leaves.length-1;
-const inners=leaves.map(l=>l.querySelector('.inner'));
-leaves.slice(1,-1).forEach(l=>l.insertAdjacentHTML('beforeend','<button type="button" class="corner" aria-label="Turn the page"><span>Turn the page</span></button>'));
+/* ---- moving through the book. Nothing here ever scrolls by itself. ---- */
+const lid=$('#lid'),cover=$('#cover'),gap=$('.gap'),leaves=[cover,...$$('.leaf')],last=leaves.length-1;
+leaves.slice(1,-1).forEach(l=>l.insertAdjacentHTML('beforeend','<i class="dim"></i><button type="button" class="corner" aria-label="Next page"><span>Next page</span></button>'));
+const dims=leaves.map(l=>l.querySelector('.dim'));
 $('#tabs').innerHTML=leaves.slice(1).map(l=>`<a href="#${l.id}">${l.dataset.tab}</a>`).join('');
-const tabs=$$('#tabs a'),bar=$('#bar');
-let P=[],cur=-1,vh=0,vw=0,dir=1,lastY=0,touching=false,enter=0;
-if(!calm)root.classList.add('turn');
+const tabs=$$('#tabs a'),bar=$('#bar'),spine=$('.spine i');
+let P=[],H=[],lift=1,vh=1,cur=-1;
+if(!calm)root.classList.add('move');
 
+/* where each page begins, measured once and again only when a size changes */
 const layout=()=>{if(calm)return;
-  const y=scrollY,i=Math.max(0,cur),was=P[i],off=was?(y-was.start):0,resized=vh!==stage.clientHeight||vw!==stage.clientWidth;
-  vh=stage.clientHeight;vw=stage.clientWidth;let at=0;
-  P=leaves.map((l,k)=>{const over=k?Math.max(0,Math.ceil(inners[k].offsetHeight-l.clientHeight)):0,hold=k===last?0:Math.round(vh*(k?.1:.02)),flip=k===last?0:Math.round(vh*.66),p={start:at,over,hold,flip};at+=over+hold+flip;return p});
-  track.style.height=at+vh+'px';
-  if(was&&resized)scrollTo(0,P[i].start+Math.min(off,P[i].over));
-  tick()};
+  vh=lid.offsetHeight;lift=gap.offsetHeight;H=leaves.map((l,k)=>k?l.offsetHeight:0);P=[0,lift];
+  for(let k=2;k<=last;k++)P[k]=P[k-1]+H[k-1];
+  leaves.forEach((l,k)=>k&&l.style.setProperty('--h',H[k]+'px'));tick()};
 
-const tick=()=>{if(calm)return;
-  const y=scrollY+.5;let i=0;while(i<last&&P[i+1].start<=y)i++;
-  const p=P[i],local=y-p.start,f=p.flip?clamp((local-p.over-p.hold)/p.flip,0,1):0;
-  leaves.forEach((l,k)=>{
-    const see=k===i||(k===i+1&&f>0);l.style.visibility=see?'visible':'hidden';l.style.zIndex=k===0?9:last-k;
-    if(!see){l.style.transform='';return}
-    if(k===i){l.style.transform=f>.001?`rotateX(${(Math.pow(f,1.2)*81).toFixed(2)}deg)`:'';l.style.setProperty('--shade',(f*.35).toFixed(3));if(inners[k])inners[k].style.transform=p.over?`translateY(${-clamp(local,0,p.over)}px)`:''}
-    else{l.style.setProperty('--shade',((1-f)*.42).toFixed(3));if(inners[k])inners[k].style.transform=''}
-  });
-  root.style.setProperty('--sewn',(clamp(y/(P[last].start+P[last].over||1),0,1)*100).toFixed(1));
-  const now=f>.5?i+1:i;if(now!==cur)arrive(now)};
+const tick=()=>{if(calm)return;const y=scrollY,p=clamp(y/(lift*.96),0,1);
+  if(p<1){cover.style.transform=p?`rotateX(${(Math.pow(p,1.15)*81).toFixed(2)}deg)`:'';lid.style.visibility=''}else lid.style.visibility='hidden';
+  let now=0;for(let k=1;k<=last;k++){if(y>=P[k]-vh*.5)now=k;
+    if(dims[k]){const o=clamp((y-P[k+1]+vh)/vh,0,1)*.34;dims[k].style.opacity=o.toFixed(3)}}
+  if(y<lift*.5)now=0;
+  const sewn=clamp(y/(P[last]||1),0,1)*100;if(spine)spine.style.clipPath=`inset(0 0 ${(100-sewn).toFixed(1)}% 0)`;bar.style.setProperty('--sewn',sewn.toFixed(1));
+  if(now!==cur){cur=now;
+    tabs.forEach((a,k)=>{const on=k+1===now;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+    bar.classList.toggle('show',now>0);$('#barName').textContent=now?leaves[now].dataset.tab:'';$('#barNext').textContent=now===last?'To the cover':'Next page';
+    now===leaves.indexOf($('#competitions'))?clip.play().catch(()=>{}):clip.pause()}};
 
-const arrive=now=>{cur=now;
-  leaves.forEach((l,k)=>l.inert=k!==now);
-  tabs.forEach((a,k)=>{const on=k+1===now;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
-  bar.classList.toggle('show',now>0);$('#barName').textContent=now?leaves[now].dataset.tab:'';$('#barNext').textContent=now===last?'To the cover':'Next page';
-  clip.pause();clearTimeout(enter);enter=setTimeout(()=>open(leaves[now]),110)};
-
-const go=(k,smooth=true)=>{k=clamp(k,0,last);
-  if(calm)return leaves[k].scrollIntoView();
-  scrollTo({top:P[k].start,behavior:smooth?'smooth':'instant'})};
-/* never leave a page half turned */
-const settle=()=>{if(calm||touching)return;let i=0;const y=scrollY+.5;while(i<last&&P[i+1].start<=y)i++;
-  const p=P[i];if(!p.flip)return;const f=(y-p.start-p.over-p.hold)/p.flip;if(f<=.01||f>=.995)return;
-  scrollTo({top:(dir>0?f>.02:f>.98)?P[i+1].start:p.start+p.over,behavior:'smooth'})};
+/* scroll position that brings a page, or one thing on it, into view */
+const place=(k,el)=>{if(!k)return 0;const l=leaves[k],room=vh-(bar.offsetHeight||0),extra=Math.max(0,H[k]-room);
+  return P[k]+(el&&extra?clamp(el.getBoundingClientRect().top-l.getBoundingClientRect().top-vh*.3,0,extra):0)};
+const go=(k,smooth=true)=>{k=clamp(k,0,last);if(calm)return leaves[k].scrollIntoView();scrollTo({top:place(k),behavior:smooth?'smooth':'instant'})};
 
 if(!calm){
-  let raf=0,idle=0;
-  addEventListener('scroll',()=>{const y=scrollY;if(y!==lastY)dir=y>lastY?1:-1;lastY=y;if(!raf)raf=requestAnimationFrame(()=>{raf=0;tick()});
-    if(!('onscrollend' in window)){clearTimeout(idle);idle=setTimeout(settle,170)}},{passive:true});
-  addEventListener('scrollend',()=>{clearTimeout(idle);idle=setTimeout(settle,90)});
-  addEventListener('touchstart',()=>touching=true,{passive:true});
-  for(const t of['touchend','touchcancel'])addEventListener(t,()=>{touching=false;clearTimeout(idle);idle=setTimeout(settle,220)},{passive:true});
+  let raf=0;addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;tick()})},{passive:true});
   addEventListener('keydown',e=>{if($('#box').open||e.target.closest('input,video,.strip'))return;
-    const step={PageDown:1,ArrowRight:1,PageUp:-1,ArrowLeft:-1}[e.key];if(!step)return;e.preventDefault();
-    const p=P[cur],l=scrollY-p.start;if(step>0&&l<p.over-70)scrollTo({top:p.start+Math.min(p.over,l+vh*.7),behavior:'smooth'});else if(step<0&&l>2&&p.over)scrollTo({top:p.start,behavior:'smooth'});else go(cur+step)});
-  /* keep a focused control in view on pages taller than the screen */
-  addEventListener('focusin',e=>{const l=e.target.closest('.leaf');if(!l||!P[cur]||!P[cur].over||!e.target.matches(':focus-visible'))return;
-    const r=e.target.getBoundingClientRect(),b=l.getBoundingClientRect();if(r.bottom>b.bottom-10||r.top<b.top+20)scrollTo({top:P[cur].start+clamp(scrollY-P[cur].start+r.top-b.top-b.height/2,0,P[cur].over)})});
+    const step={ArrowRight:1,ArrowLeft:-1}[e.key];if(step){e.preventDefault();go(cur+step)}});
+  /* with the Tab key, bring the page that holds the focused button to the top */
+  addEventListener('focusin',e=>{if(!cur&&e.target.closest('#tabs'))return go(1,false);const l=e.target.closest('.leaf'),k=leaves.indexOf(l);if(k<1||!e.target.matches(':focus-visible'))return;
+    const r=e.target.getBoundingClientRect();if(k!==cur||r.bottom>vh-70||r.top<20)scrollTo({top:place(k,e.target),behavior:'instant'})});
 }
 
 /* ---- what happens when a page opens ---- */
@@ -504,14 +492,15 @@ const penSvg='<svg class="pen" viewBox="0 0 96 96" aria-hidden="true"><path d="M
 const write=leaf=>{const parts=[...leaf.querySelectorAll('[data-pen]')];if(!parts.length)return;
   const inner=leaf.querySelector('.inner');inner.insertAdjacentHTML('beforeend',penSvg);const pen=inner.lastElementChild;let n=0;
   const next=()=>{const el=parts[n++];if(!el){pen.style.opacity=0;setTimeout(()=>pen.remove(),300);return}
-    const a=inner.getBoundingClientRect(),r=el.getBoundingClientRect(),time=clamp(r.width*1.05,130,360),t0=performance.now();pen.style.opacity=1;
+    const a=inner.getBoundingClientRect(),r=el.getBoundingClientRect(),time=900,t0=performance.now();pen.style.opacity=1;
     const step=t=>{const q=clamp((t-t0)/time,0,1),x=r.left-a.left+r.width*q,y=r.top-a.top+r.height*(.72+.12*Math.sin(q*r.width/7));
       pen.style.transform=`translate(${x}px,${y-94}px)`;el.style.clipPath=`inset(-8px ${(100-q*100).toFixed(1)}% -8px 0)`;
-      if(q<1)requestAnimationFrame(step);else{el.style.clipPath='none';const li=el.closest('li');if(li&&el.tagName==='H3')li.querySelectorAll('.later').forEach(x=>x.classList.add('go'));next()}};
+      if(q<1)requestAnimationFrame(step);else{el.style.clipPath='none';next()}};
     requestAnimationFrame(step)};next()};
 const clip=$('#clip');
-const open=leaf=>{if(leaf.id==='competitions')clip.play().catch(()=>{});
-  if(leaf.classList.contains('on'))return;leaf.classList.add('on');write(leaf)};
+const open=leaf=>{leaf.classList.add('on');write(leaf)};
+/* a page wakes up as soon as a third of it has slid in */
+if(!calm){const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){seen.unobserve(e.target);open(e.target)}}),{rootMargin:'0px 0px -32% 0px'});leaves.slice(1).forEach(l=>seen.observe(l))}
 
 /* ---- buttons, tabs and links that turn pages ---- */
 const menu=o=>{$('#tabs').classList.toggle('open',o);$('#barBtn').setAttribute('aria-expanded',o)};
@@ -523,7 +512,7 @@ document.addEventListener('click',e=>{
   $$('.traced').forEach(x=>x.classList.remove('traced'));
   if(a.dataset.trace){el.classList.add('traced');back.classList.add('show')}else back.classList.remove('show');
   if(calm)return el.scrollIntoView({block:'center'});
-  const p=P[k],top=a.dataset.trace&&p.over?clamp(el.getBoundingClientRect().top-leaves[k].getBoundingClientRect().top-vh*.3,0,p.over):0;scrollTo({top:p.start+top,behavior:'smooth'})});
+  scrollTo({top:place(k,a.dataset.trace?el:null),behavior:'smooth'})});
 back.addEventListener('click',()=>{back.classList.remove('show');go(leaves.indexOf($('#skills')))});
 $('#openBook').addEventListener('click',()=>go(1));
 $('#barBtn').addEventListener('click',()=>menu(!$('#tabs').classList.contains('open')));
@@ -553,7 +542,7 @@ $('#yr').textContent=new Date().getFullYear();
 
 /* ---- start ---- */
 if(calm){bar.classList.add('show');$('#barNext').hidden=true;$('#barName').textContent='Pages'}
-else{layout();new ResizeObserver(layout).observe(stage);const inside=new ResizeObserver(layout);inners.slice(1).forEach(n=>inside.observe(n));document.fonts?.ready.then(layout);
+else{layout();const sizes=new ResizeObserver(layout);[lid,gap,...leaves.slice(1)].forEach(n=>sizes.observe(n));document.fonts?.ready.then(layout);
   const [k]=location.hash.length>1?home(location.hash.slice(1)):[-1];if(k>0)go(k,false)}
 }
 </script>
